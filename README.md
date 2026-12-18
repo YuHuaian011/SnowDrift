@@ -2,6 +2,8 @@
 
 轻量、GPU 硬件加速的 Windows 10/11 原生冬日桌面降雪小软件（C# / .NET 10 + Direct3D 11 / Direct2D 1 / DirectComposition），灵感来自 Snowpane，100% 原创实现。
 
+![SnowDrift 设置面板](docs/settings-panel.png)
+
 ## 核心特性
 
 - **GPU 硬件直出合成（不卡桌面）**：覆盖窗口使用原生 Win32 `WS_EX_NOREDIRECTIONBITMAP` + Direct2D 1 + DirectComposition（`AlphaMode.Premultiplied`），零 GPU→CPU 回读、不阻塞 DWM，独立后台渲染线程运行；窗口追踪采用自适应后台线程（桌面静止 10Hz / 拖动窗口 40Hz）。
