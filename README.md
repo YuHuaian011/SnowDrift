@@ -1,5 +1,9 @@
 # SnowDrift 雪窗
 
+[![build](https://github.com/YuHuaian011/SnowDrift/actions/workflows/build.yml/badge.svg)](https://github.com/YuHuaian011/SnowDrift/actions/workflows/build.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-lightgrey)](#)
+
 轻量、GPU 硬件加速的 Windows 10/11 原生冬日桌面降雪小软件（C# / .NET 10 + Direct3D 11 / Direct2D 1 / DirectComposition），灵感来自 Snowpane，100% 原创实现。
 
 ## 核心特性
