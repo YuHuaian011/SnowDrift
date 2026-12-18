@@ -1,0 +1,17 @@
+# 统一换行，仓库内使用 LF；Windows 检出时源码按需转换为 CRLF
+* text=auto
+
+*.cs       text diff=csharp
+*.xaml     text
+*.csproj   text
+*.sln      text eol=crlf
+*.md       text
+*.json     text
+*.ps1      text eol=crlf
+
+# 二进制资源
+*.png      binary
+*.ico      binary
+*.jpg      binary
+*.exe      binary
+*.dll      binary

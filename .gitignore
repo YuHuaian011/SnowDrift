@@ -1,0 +1,52 @@
+# ---- 构建输出 ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+publish/
+*.pdb
+*.user
+*.userosscache
+*.suo
+
+# ---- 本地打包产物（作为 GitHub Release 附件发布，不入库）----
+dist/
+
+# ---- Visual Studio / Rider / VS Code ----
+.vs/
+.vscode/
+.idea/
+*.sln.docstates
+*.DotSettings.user
+
+# ---- 测试与覆盖率 ----
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+
+# ---- NuGet ----
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# ---- 系统与临时文件 ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.log
+*.tmp
+
+# ---- 本地设置 / 密钥（避免误传私人配置）----
+appsettings.local.json
+*.secrets.json
+.env

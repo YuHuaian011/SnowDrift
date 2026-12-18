@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SnowDrift", "src\SnowDrift\SnowDrift.csproj", "{B4E2A1C7-9D31-4E5F-8A12-1029384756AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SnowDrift.Tests", "tests\SnowDrift.Tests\SnowDrift.Tests.csproj", "{D7F192B3-4C5E-4A90-B812-998877665544}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4E2A1C7-9D31-4E5F-8A12-1029384756AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4E2A1C7-9D31-4E5F-8A12-1029384756AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4E2A1C7-9D31-4E5F-8A12-1029384756AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4E2A1C7-9D31-4E5F-8A12-1029384756AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7F192B3-4C5E-4A90-B812-998877665544}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7F192B3-4C5E-4A90-B812-998877665544}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7F192B3-4C5E-4A90-B812-998877665544}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7F192B3-4C5E-4A90-B812-998877665544}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

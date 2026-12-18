@@ -1,0 +1,773 @@
+<Window x:Class="SnowDrift.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="SnowDrift 雪窗 - 设置"
+        Width="650"
+        Height="610"
+        MinWidth="580"
+        MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#0B1324"
+        Foreground="#F1F5F9"
+        FontFamily="Microsoft YaHei UI, Segoe UI">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="58"
+                            CornerRadius="12"
+                            GlassFrameThickness="1"
+                            ResizeBorderThickness="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BgDeep" Color="#0B1324" />
+        <SolidColorBrush x:Key="BgCard" Color="#131E34" />
+        <SolidColorBrush x:Key="BgCardHover" Color="#1A2945" />
+        <SolidColorBrush x:Key="BorderSubtle" Color="#243656" />
+        <SolidColorBrush x:Key="AccentBlue" Color="#38BDF8" />
+        <SolidColorBrush x:Key="AccentIce" Color="#7DD3FC" />
+        <SolidColorBrush x:Key="TextPrimary" Color="#F1F5F9" />
+        <SolidColorBrush x:Key="TextMuted" Color="#94A3B8" />
+
+        <!-- Modern Pill Toggle Switch -->
+        <Style x:Key="ToggleSwitchStyle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Width="46" Height="24">
+                            <Border x:Name="Track"
+                                    CornerRadius="12"
+                                    Background="#253652"
+                                    BorderBrush="#334A6F"
+                                    BorderThickness="1" />
+                            <Border x:Name="Knob"
+                                    Width="18"
+                                    Height="18"
+                                    CornerRadius="9"
+                                    Background="#E2E8F0"
+                                    HorizontalAlignment="Left"
+                                    Margin="3,0,0,0" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="#0284C7" />
+                                <Setter TargetName="Track" Property="BorderBrush" Value="#38BDF8" />
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0" />
+                                <Setter TargetName="Knob" Property="Background" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Track" Property="BorderBrush" Value="#7DD3FC" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Clean Ice Slider -->
+        <Style x:Key="IceSliderStyle" TargetType="Slider">
+            <Setter Property="IsMoveToPointEnabled" Value="True" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid VerticalAlignment="Center" Height="22">
+                            <Border Height="5" CornerRadius="2.5" Background="#1F304D" VerticalAlignment="Center" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="5" CornerRadius="2.5" Background="#38BDF8" VerticalAlignment="Center" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="5" Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="16" Height="16">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse x:Name="ThumbCircle"
+                                                         Fill="#F8FAFC"
+                                                         Stroke="#38BDF8"
+                                                         StrokeThickness="2" />
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbCircle" Property="Fill" Value="#E0F2FE" />
+                                                        <Setter TargetName="ThumbCircle" Property="StrokeThickness" Value="2.5" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Primary Action Button -->
+        <Style x:Key="PrimaryBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="#0284C7" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0EA5E9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0369A1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Ghost Button -->
+        <Style x:Key="GhostBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="#16243D" />
+            <Setter Property="Foreground" Value="#CBD5E1" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderBrush" Value="#2A3E61" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E3152" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#38BDF8" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Navigation Tab RadioButton -->
+        <Style x:Key="NavTabStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#94A3B8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="TabBd"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="TabBd" Property="Background" Value="#1A2C4A" />
+                                <Setter TargetName="TabBd" Property="BorderBrush" Value="#38BDF8" />
+                                <Setter Property="Foreground" Value="#F8FAFC" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#E2E8F0" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Preset Pill Button -->
+        <Style x:Key="PresetBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="#17253F" />
+            <Setter Property="Foreground" Value="#E2E8F0" />
+            <Setter Property="Padding" Value="10,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderBrush" Value="#273B5E" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E3357" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#38BDF8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Card Border -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgCard}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,13" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#233757" BorderThickness="1" Background="#0B1324">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="58" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="52" />
+            </Grid.RowDefinitions>
+
+            <!-- Custom Dark Winter Header -->
+            <Border Grid.Row="0" Padding="18,0,14,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#12213B" Offset="0" />
+                        <GradientStop Color="#0D182D" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="34" Height="34" CornerRadius="10" Margin="0,0,12,0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#0284C7" Offset="0" />
+                                    <GradientStop Color="#38BDF8" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="❄" FontSize="19" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="SnowDrift 雪窗" FontSize="15.5" FontWeight="Bold" Foreground="#F8FAFC" />
+                            <TextBlock Text="桌面物理降雪 · 窗口积雪滑落 · 互动冬日小宠物" FontSize="11.5" Foreground="#94A3B8" Margin="0,1,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button x:Name="PauseToggleBtn"
+                                Content="暂停降雪"
+                                Style="{StaticResource GhostBtnStyle}"
+                                Padding="12,5"
+                                Margin="0,0,8,0"
+                                Click="PauseToggleBtn_Click" />
+                        <Button Content="✕"
+                                ToolTip="隐藏到系统托盘（降雪继续运行）"
+                                Style="{StaticResource GhostBtnStyle}"
+                                Width="32"
+                                Height="30"
+                                Padding="0"
+                                Click="HideToTrayBtn_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Segmented Tab Navigation -->
+            <Border Grid.Row="1" Background="#0E172A" BorderBrush="#1C2C49" BorderThickness="0,1,0,1" Padding="16,8">
+                <UniformGrid Columns="4">
+                    <RadioButton x:Name="TabWeather" Content="❄ 降雪天气" Style="{StaticResource NavTabStyle}" IsChecked="True" Checked="NavTab_Checked" Margin="0,0,6,0" />
+                    <RadioButton x:Name="TabPhysics" Content="✨ 积雪与彩灯" Style="{StaticResource NavTabStyle}" Checked="NavTab_Checked" Margin="3,0" />
+                    <RadioButton x:Name="TabCompanions" Content="🐾 宠物与扫雪车" Style="{StaticResource NavTabStyle}" Checked="NavTab_Checked" Margin="3,0" />
+                    <RadioButton x:Name="TabSystem" Content="⚙ 显示系统" Style="{StaticResource NavTabStyle}" Checked="NavTab_Checked" Margin="6,0,0,0" />
+                </UniformGrid>
+            </Border>
+
+            <!-- Scrollable Content Panels -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="18,14,18,6">
+                <Grid>
+                    <!-- TAB 1: Weather & Snowfall -->
+                    <StackPanel x:Name="PanelWeather">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="快捷天气预设" FontSize="13.5" FontWeight="SemiBold" Foreground="#E2E8F0" Margin="0,0,0,10" />
+                                <UniformGrid Columns="4">
+                                    <Button x:Name="PresetGentleBtn" Style="{StaticResource PresetBtnStyle}" Margin="0,0,6,0" Click="PresetBtn_Click" Tag="GentleFlurry">
+                                        <StackPanel>
+                                            <TextBlock Text="轻柔微雪" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="静谧清浅" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="PresetCozyBtn" Style="{StaticResource PresetBtnStyle}" Margin="3,0" Click="PresetBtn_Click" Tag="CozyWinter">
+                                        <StackPanel>
+                                            <TextBlock Text="冬日漫雪" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="均衡推荐" FontSize="11" Foreground="#7DD3FC" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="PresetBlizzardBtn" Style="{StaticResource PresetBtnStyle}" Margin="3,0" Click="PresetBtn_Click" Tag="Blizzard">
+                                        <StackPanel>
+                                            <TextBlock Text="凛冬暴雪" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="风急雪骤" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="PresetMinimalBtn" Style="{StaticResource PresetBtnStyle}" Margin="6,0,0,0" Click="PresetBtn_Click" Tag="MinimalCalm">
+                                        <StackPanel>
+                                            <TextBlock Text="静谧极简" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="专注办公" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <!-- Flake Count -->
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="降雪密度（雪花数量）" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="FlakeCountLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="40" Maximum="700" TickFrequency="10" IsSnapToTickEnabled="True"
+                                            Value="{Binding FlakeCount, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <!-- Fall Speed -->
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="下落速度" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="FallSpeedLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.3" Maximum="2.4" SmallChange="0.05"
+                                            Value="{Binding FallSpeed, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <!-- Flake Size -->
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="雪花尺寸" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="FlakeScaleLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.6" Maximum="1.8" SmallChange="0.05"
+                                            Value="{Binding FlakeScale, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <!-- Wind Direction & Strength -->
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="基准风向与风力（左吹 ← 0 → 右吹）" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="WindLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="-1.0" Maximum="1.0" SmallChange="0.05"
+                                            Value="{Binding WindStrength, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <!-- Opacity -->
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="雪花与积雪不透明度" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="OpacityLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.30" Maximum="1.0" SmallChange="0.05"
+                                            Value="{Binding SnowOpacity, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <DockPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="自然阵风引擎" FontWeight="SemiBold" />
+                                        <TextBlock Text="开启后风力会随时间柔和起伏，模拟真实冬日阵风飘雪" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding DynamicWindGusts, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- TAB 2: Accumulation & Physics -->
+                    <StackPanel x:Name="PanelPhysics" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="窗口顶部积雪（含 Z 轴遮挡识别）" FontWeight="SemiBold" />
+                                        <TextBlock Text="雪花会落在所有可见应用窗口顶部；拖动或晃动窗口时积雪会成块滑落" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding AccumulateOnWindows, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="任务栏顶部积雪" FontWeight="SemiBold" />
+                                        <TextBlock Text="在主/副屏 Windows 任务栏边缘形成自然蓬松的雪堆" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding AccumulateOnTaskbar, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="鼠标扫雪（滑过清除积雪）" FontWeight="SemiBold" />
+                                        <TextBlock Text="鼠标划过窗口顶部或任务栏积雪时，物理扫除并扬起雪花（点击完全穿透）" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding MouseSnowSweep, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="鼠标气流扰动（吹散飘雪）" FontWeight="SemiBold" />
+                                        <TextBlock Text="移动鼠标时带动周围空气，吹散并扰动附近飘落的雪花" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding MouseAirTurbulence, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="最大积雪厚度" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="MaxDepthLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="8" Maximum="40" TickFrequency="2" IsSnapToTickEnabled="True"
+                                            Value="{Binding MaxAccumulationDepth, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="积雪累积速率" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="AccRateLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.3" Maximum="2.5" SmallChange="0.1"
+                                            Value="{Binding AccumulationRate, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="拖动窗口震落灵敏度" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ShakeSensLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.3" Maximum="2.4" SmallChange="0.1"
+                                            Value="{Binding ShakeSensitivity, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <DockPanel>
+                                    <TextBlock Text="提示：现在就可以拖动本设置窗口试试积雪滑落效果！" FontSize="12" Foreground="#7DD3FC" VerticalAlignment="Center" />
+                                    <Button Content="🌬 一键吹散全部积雪" DockPanel.Dock="Right" Style="{StaticResource PrimaryBtnStyle}" Click="ClearSnowBtn_Click" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Optional Fairy Lights Card -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <TextBlock Text="🎄 悬挂彩灯（窗口 &amp; 任务栏，可选）" FontWeight="Bold" Foreground="#FDE68A" />
+                                        <TextBlock Text="在窗口顶部与任务栏上沿挂上柔和呼吸的冬日彩灯串（自动避让遮挡区域）" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding EnableFairyLights, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock Text="挂载位置" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="窗口顶部" FontSize="12" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                        <CheckBox IsChecked="{Binding FairyLightsOnWindows, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,14,0" />
+                                        <TextBlock Text="任务栏上沿" FontSize="12" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                        <CheckBox IsChecked="{Binding FairyLightsOnTaskbar, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,12">
+                                    <TextBlock Text="彩灯配色风格" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <RadioButton x:Name="LightClassicRadio" Content="经典缤纷" GroupName="LightStyle" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="LightStyleRadio_Click" Tag="ClassicFestive" />
+                                        <RadioButton x:Name="LightWarmRadio" Content="暖冬星光" GroupName="LightStyle" Style="{StaticResource NavTabStyle}" Padding="10,5" Margin="4,0" Click="LightStyleRadio_Click" Tag="WarmWhite" />
+                                        <RadioButton x:Name="LightAuroraRadio" Content="极光冰蓝" GroupName="LightStyle" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="LightStyleRadio_Click" Tag="AuroraIce" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="彩灯发光亮度" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="FairyLightBrightnessLabel" DockPanel.Dock="Right" Foreground="#FDE68A" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.35" Maximum="1.0" SmallChange="0.05"
+                                            Value="{Binding FairyLightBrightness, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- TAB 3: Companions -->
+                    <StackPanel x:Name="PanelCompanions" Visibility="Collapsed">
+                        <!-- Mochi Card -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <DockPanel>
+                                <Border Width="48" Height="48" CornerRadius="12" Background="#2A2018" BorderBrush="#E89B4C" BorderThickness="1.5" Margin="0,0,14,0" VerticalAlignment="Center">
+                                    <TextBlock Text="🐕" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <CheckBox DockPanel.Dock="Right" IsChecked="{Binding EnableMochi, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" Margin="10,0,0,0" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="柴犬「团子 Mochi」" FontSize="14" FontWeight="Bold" Foreground="#FCD34D" />
+                                        <Border Background="#3B2314" CornerRadius="5" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="爱追雪花 · 爱打盹" FontSize="10.5" Foreground="#FDBA74" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#94A3B8" Margin="0,4,0,0"
+                                               Text="戴着红围巾的小柴犬，会在任务栏和窗口顶部蹦蹦跳跳追雪花、钻雪堆抖毛、偶尔蜷成一团打盹；鼠标靠近会摇尾巴互动，窗口关闭时会撑小红伞飘落！" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Starry Catgirl Card -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <DockPanel>
+                                <Border Width="52" Height="52" CornerRadius="12" Background="#1A1836" BorderBrush="#A78BFA" BorderThickness="1.5" Margin="0,0,14,0" VerticalAlignment="Center" ClipToBounds="True">
+                                    <Image x:Name="CatgirlAvatarImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Border>
+                                <CheckBox DockPanel.Dock="Right" IsChecked="{Binding EnablePino, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" Margin="10,0,0,0" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Gemini 猫娘" FontSize="14" FontWeight="Bold" Foreground="#C4B5FD" />
+                                        <Border Background="#2E1C52" CornerRadius="5" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="星光铲雪 · 攀岩堆雪人" FontSize="10.5" Foreground="#E9D5FF" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#94A3B8" Margin="0,4,0,0"
+                                               Text="粉金异色瞳、蓝紫粉渐变长发的 Q 版 Gemini 猫娘，支持鼠标直接拎起并拖动到任意窗口或任务栏！她还会挥着小雪铲撒出星光清理厚雪堆、抛星光绳攀上窗口顶部作业，闲暇时堆小雪人，遇到团子会开心贴贴！" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Companion Controls -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel>
+                                        <TextBlock Text="小宠物显示比例" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="CompanionScaleLabel" DockPanel.Dock="Right" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                    <Slider Grid.Row="1" Minimum="0.7" Maximum="1.5" SmallChange="0.05"
+                                            Value="{Binding CompanionScale, Mode=TwoWay}" Style="{StaticResource IceSliderStyle}" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="小宠物活动范围" FontWeight="SemiBold" />
+                                        <TextBlock Text="选择让小宠物自由探索所有窗口边缘，或乖乖待在任务栏上" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <RadioButton x:Name="AreaAllRadio" Content="窗口 + 任务栏" GroupName="CompArea" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="AreaRadio_Click" />
+                                        <RadioButton x:Name="AreaTaskbarRadio" Content="仅任务栏" GroupName="CompArea" Style="{StaticResource NavTabStyle}" Padding="10,5" Margin="4,0,0,0" Click="AreaRadio_Click" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <DockPanel>
+                                    <TextBlock Text="想立刻看到它们？一键撑伞降落回主屏" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" />
+                                    <Button Content="🪂 召唤小宠物回任务栏" DockPanel.Dock="Right" Style="{StaticResource GhostBtnStyle}" Click="RecallCompanionsBtn_Click" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Controllable Taskbar Snowplow Card -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <Button x:Name="SnowplowToggleBtn"
+                                            Content="🚜 召唤扫雪车"
+                                            DockPanel.Dock="Right"
+                                            Style="{StaticResource PrimaryBtnStyle}"
+                                            VerticalAlignment="Center"
+                                            Click="ToggleSnowplowBtn_Click" />
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="🚜 任务栏扫雪车（键盘 A / D 控制）" FontSize="13.5" FontWeight="Bold" Foreground="#FBBF24" />
+                                            <Border Background="#38250A" CornerRadius="5" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="仅限任务栏" FontSize="10.5" Foreground="#FDE68A" />
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,10,0"
+                                                   Text="按快捷键召唤扫雪车从边缘驶入任务栏，用 A / D（或 ← / →）左右铲雪；再按一次或按 Esc 会沿最近一侧平滑开出。" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,6">
+                                    <TextBlock Text="呼出 / 收起快捷键" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <RadioButton x:Name="PlowHotkeyCtrlAltSRadio" Content="Ctrl + Alt + S（推荐防冲突）" GroupName="PlowHotkey" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="PlowHotkeyRadio_Click" Tag="CtrlAltS" />
+                                        <RadioButton x:Name="PlowHotkeyAltSRadio" Content="Alt + S" GroupName="PlowHotkey" Style="{StaticResource NavTabStyle}" Padding="10,5" Margin="6,0,0,0" Click="PlowHotkeyRadio_Click" Tag="AltS" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <TextBlock x:Name="SnowplowHotkeyStatusText" Text="热键状态：已启用 (Ctrl + Alt + S)" FontSize="11" Foreground="#7DD3FC" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- TAB 4: Display & System -->
+                    <StackPanel x:Name="PanelSystem" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="多显示器覆盖范围" FontWeight="SemiBold" />
+                                        <TextBlock Text="自动适配多屏不同 DPI 缩放，并独立检测各屏幕全屏状态" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <RadioButton x:Name="MonAllRadio" Content="全部屏幕" GroupName="MonMode" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="MonitorModeRadio_Click" />
+                                        <RadioButton x:Name="MonPrimaryRadio" Content="仅主屏幕" GroupName="MonMode" Style="{StaticResource NavTabStyle}" Padding="10,5" Margin="4,0,0,0" Click="MonitorModeRadio_Click" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="渲染帧率上限（省电控制）" FontWeight="SemiBold" />
+                                        <TextBlock Text="笔记本续航场景可切至 30 FPS，高刷屏幕推荐 60 FPS" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <RadioButton x:Name="Fps30Radio" Content="30" GroupName="FpsMode" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="FpsRadio_Click" Tag="30" />
+                                        <RadioButton x:Name="Fps45Radio" Content="45" GroupName="FpsMode" Style="{StaticResource NavTabStyle}" Padding="10,5" Margin="4,0" Click="FpsRadio_Click" Tag="45" />
+                                        <RadioButton x:Name="Fps60Radio" Content="60 FPS" GroupName="FpsMode" Style="{StaticResource NavTabStyle}" Padding="10,5" Click="FpsRadio_Click" Tag="60" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="全屏游戏 / 视频自动暂停" FontWeight="SemiBold" />
+                                        <TextBlock Text="检测到全屏游戏或播放器时自动暂停对应屏幕的渲染，零性能干扰" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding PauseOnFullscreen, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="截图 / 录屏 / 共享屏幕自动隐藏雪花" FontWeight="SemiBold" />
+                                        <TextBlock Text="调用 Windows 原生 WDA_EXCLUDEFROMCAPTURE，截图和投屏干净无雪花" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding ExcludeFromCapture, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="当前焦点窗口内雪花柔和淡化" FontWeight="SemiBold" />
+                                        <TextBlock Text="阅读或写代码时降低当前活动窗口区域的雪花亮度，更加护眼不挡字" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding DimOverActiveWindow, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+
+                                <DockPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="随 Windows 开机静默自启" FontWeight="SemiBold" />
+                                        <TextBlock Text="写入当前用户启动项，开机后直接在托盘悄然下雪（不弹窗打扰）" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox DockPanel.Dock="Right" IsChecked="{Binding LaunchAtStartup, Mode=TwoWay}" Style="{StaticResource ToggleSwitchStyle}" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <DockPanel>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="恢复默认参数" FontWeight="SemiBold" />
+                                    <TextBlock Text="将所有天气、物理与显示设置重置为推荐值" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button Content="恢复默认" DockPanel.Dock="Right" Style="{StaticResource GhostBtnStyle}" Click="ResetDefaultsBtn_Click" />
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Footer Live Status & Quick Actions -->
+            <Border Grid.Row="3" Background="#0E172A" BorderBrush="#1C2C49" BorderThickness="0,1,0,0" Padding="18,0">
+                <DockPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="LiveStatusText" Text="运行中 · 1 块屏幕" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button Content="吹散积雪" Style="{StaticResource GhostBtnStyle}" Padding="11,5" Margin="0,0,8,0" Click="ClearSnowBtn_Click" />
+                        <Button Content="退出程序" Style="{StaticResource GhostBtnStyle}" Foreground="#FCA5A5" Padding="11,5" Click="ExitAppBtn_Click" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
